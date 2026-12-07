@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Name>Buchtausch.Database</Name>
+    <ProjectGuid>{898C965B-DA0C-4DD2-B9D4-FBBF930FD99A}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <OutputType>Database</OutputType>
+    <RootPath>.</RootPath>
+    <RootNamespace>Buchtausch.Database</RootNamespace>
+    <AssemblyName>Buchtausch.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultSchema>dbo</DefaultSchema>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatTSqlWarningsAsErrors>False</TreatTSqlWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatTSqlWarningsAsErrors>False</TreatTSqlWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">18.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" Condition="'$(SQLDBExtensionsRefPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" Condition="'$(SQLDBExtensionsRefPath)' == ''" />
+  <ItemGroup>
+    <Build Include="dbo\Tables\Standort.sql" />
+    <Build Include="dbo\Tables\Benutzer.sql" />
+    <Build Include="dbo\Tables\Verlag.sql" />
+    <Build Include="dbo\Tables\Autor.sql" />
+    <Build Include="dbo\Tables\Genre.sql" />
+    <Build Include="dbo\Tables\Buch.sql" />
+    <Build Include="dbo\Tables\BuchAutor.sql" />
+    <Build Include="dbo\Tables\BuchGenre.sql" />
+    <Build Include="dbo\Tables\Buchexemplar.sql" />
+    <Build Include="dbo\Tables\Ausleihangebot.sql" />
+    <Build Include="dbo\Tables\Abholzeitfenster.sql" />
+    <Build Include="dbo\Tables\Reservierung.sql" />
+    <Build Include="dbo\Tables\Ausleihe.sql" />
+    <Build Include="dbo\Tables\Versand.sql" />
+    <Build Include="dbo\Tables\Bewertung.sql" />
+    <Build Include="dbo\Views\vVerfuegbareAngebote.sql" />
+    <Build Include="dbo\Views\vReservierungsstatus.sql" />
+    <Build Include="dbo\Views\vUeberfaelligeAusleihen.sql" />
+    <Build Include="dbo\Views\vBuchbewertungen.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ReservierungAnfragen.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ReservierungEntscheiden.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ReservierungStornieren.sql" />
+    <Build Include="dbo\Stored Procedures\usp_AusleiheStarten.sql" />
+    <Build Include="dbo\Stored Procedures\usp_AusleiheRueckgabe.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VersandZustellung.sql" />
+    <Build Include="dbo\Stored Procedures\usp_BewertungErstellen.sql" />
+    <Build Include="dbo\Stored Procedures\usp_AngebotAktivSetzen.sql" />
+    <Build Include="dbo\Stored Procedures\usp_AngebotErstellen.sql" />
+    <Build Include="dbo\Stored Procedures\usp_AbholzeitfensterErstellen.sql" />
+    <Build Include="dbo\Stored Procedures\usp_BuecherSuchen.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ReservierungenBereinigen.sql" />
+    <None Include="Localhost.publish.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="dbo\Stored Procedures\" />
+  </ItemGroup>
+</Project>

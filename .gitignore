@@ -1,0 +1,13 @@
+# Lokale IDE- und Build-Dateien
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.dbmdl
+*.jfm
+*.mdf
+*.ldf
+*.bak
+*.dacpac
+*.publish.xml.user

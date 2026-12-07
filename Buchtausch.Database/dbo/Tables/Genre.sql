@@ -1,0 +1,5 @@
+﻿-- Genre-Stammdaten.
+CREATE TABLE [dbo].[Genre] (
+    GenreID INT IDENTITY(1,1) CONSTRAINT PK_Genre PRIMARY KEY,
+    Name NVARCHAR(80) NOT NULL CONSTRAINT UQ_Genre_Name UNIQUE
+);
